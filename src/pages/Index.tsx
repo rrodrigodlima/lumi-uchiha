@@ -7,13 +7,7 @@ import { TabbedPixelPanel } from "@/components/TabbedPixelPanel";
 import { VIDEO_DATA } from '@/data/videos'; // Ajuste o caminho conforme sua pasta
 import { SHORTS_DATA } from '@/data/videos'; // Ajuste o caminho conforme sua pasta
 import { SOCIAL_DATA } from '@/data/social'; // Ajuste o caminho conforme sua pasta
-import {
-  VideosGrid,
-  ImagesGrid,
-  VIDEO_TAGS,
-  IMAGE_TAGS,
-  FilterMenu,
-} from "@/components/MediaTabs";
+import { VideoFilter, selectVideos } from "@/components/VideoFilter";
 
 
 
@@ -28,8 +22,7 @@ import showReel from "@/assets/video1.mp4";
 
 
 const Index = () => {
-  const [videoFilters, setVideoFilters] = useState<string[]>([]);
-  const [imageFilters, setImageFilters] = useState<string[]>([]);
+  const [category, setCategory] = useState("populares");
   const [selectedVideo, setSelectedVideo] = useState(null);
 
   // Função para facilitar o fechamento
@@ -413,25 +406,11 @@ const Index = () => {
 <PixelPanel
   title={<span>// last Videos</span>}
   rightSlot={
-    <FilterMenu
-      tags={VIDEO_TAGS}
-      selected={videoFilters}
-      onChange={setVideoFilters}
-    />
+    <VideoFilter videos={VIDEO_DATA} value={category} change={setCategory} />
   }
 >
   <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 p-1">
-    {VIDEO_DATA
-      .filter((v) => {
-        // Se nenhum filtro estiver selecionado, mostra todos
-        if (videoFilters.length === 0) return true;
-        
-        // Se houver filtros, filtra pelos vídeos que contêm pelo menos uma das tags
-        return videoFilters.some((tag) => v.tags?.includes(tag));
-      })
-      // Limita estritamente a exibição a apenas 9 vídeos na tela
-      .slice(0, 12) 
-      .map((v) => (
+    {selectVideos(VIDEO_DATA, category).map((v) => (
         <button
           key={v.id}
           onClick={() => setSelectedVideo(v.id)}
@@ -441,12 +420,12 @@ const Index = () => {
 
             {/* Thumbnail em Qualidade Máxima (HD) */}
             <img
-              src={`https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg`}
+              loading="lazy" src={`https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg`}
               className="absolute inset-0 w-full h-full object-cover opacity-100 group-hover:scale-110 transition-transform duration-700 ease-out"
               alt={v.title}
               onError={(e) => {
-                e.target.onerror = null;
-                e.target.src = `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
+                if (e.currentTarget.src.endsWith("/hqdefault.jpg")) return;
+                e.currentTarget.src = `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
               }}
             />
 
@@ -536,7 +515,7 @@ const Index = () => {
 
             >
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-1">
-                {SHORTS_DATA.map((s) => (
+                {SHORTS_DATA.filter(s => !s.hidden).map((s) => (
                   <button
                     key={s.id}
                     onClick={() => setSelectedVideo(s.id)}
