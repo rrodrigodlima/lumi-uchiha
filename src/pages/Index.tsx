@@ -404,7 +404,7 @@ const Index = () => {
             {/* Videos (horizontal) */}
             <div className="relative">
 <PixelPanel
-  title={<span>// last Videos</span>}
+  title={<span>// Vídeos</span>}
   rightSlot={
     <VideoFilter videos={VIDEO_DATA} value={category} change={setCategory} />
   }
