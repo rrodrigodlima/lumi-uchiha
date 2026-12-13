@@ -101,3 +101,6 @@ button.lumi-filter span { font-family: Georgia, serif; font-style: italic; font-
 .lumi-stat strong{font:bold italic clamp(19px,2vw,25px)/1.12 Georgia,serif;text-shadow:0 0 9px #ffffff85}
 .lumi-stat span{font:bold italic 11px Georgia,serif;letter-spacing:.13em;color:#fff;text-shadow:0 0 6px #ff80bf}
 .lumi-stats small{grid-column:1/-1;font:10px Georgia,serif;color:#f5c5df;margin-top:6px}
+
+.lumi-stats{grid-template-columns:minmax(0,1fr) 32px minmax(0,1fr)}
+.lumi-stats-clapper{width:32px;height:32px;align-self:center;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 0 6px #ff429777)}
