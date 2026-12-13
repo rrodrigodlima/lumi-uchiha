@@ -48,7 +48,7 @@ button.lumi-filter svg {
 button.lumi-filter:active::before{width:calc(100% - 6px)}
 button.lumi-filter:active svg{left:50%}
 button.lumi-filter[data-state=open]{border-color:#ff9ad3;box-shadow:0 0 12px #ff72bb33}
-@media(max-width:400px){button.lumi-filter{101px;padding-right:6px}.lumi-filter span{font-size:11px}}
+@media(max-width:400px){button.lumi-filter{width:101px;padding-right:6px}.lumi-filter span{font-size:11px}}
 @media(prefers-reduced-motion:reduce){button.lumi-filter::before,button.lumi-filter svg,button.lumi-filter span{transition:none}}
 .lumi-menu{z-index:9999;width:min(285px,90vw);max-height:min(65vh,var(--radix-popover-content-available-height));overflow:auto;padding:9px;background:linear-gradient(145deg,#2b2630,#15151b 65%);border:1px solid #837587;border-radius:8px;box-shadow:0 14px 34px #0009,inset 0 2px #ff99d5}
 .lumi-title,.lumi-menu>button{display:flex;gap:10px;align-items:center;padding:9px 11px}
