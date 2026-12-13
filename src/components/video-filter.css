@@ -50,11 +50,29 @@ button.lumi-filter:active svg{left:50%}
 button.lumi-filter[data-state=open]{border-color:#ff9ad3;box-shadow:0 0 12px #ff72bb33}
 @media(max-width:400px){button.lumi-filter{width:101px;padding-right:6px}.lumi-filter span{font-size:11px}}
 @media(prefers-reduced-motion:reduce){button.lumi-filter::before,button.lumi-filter svg,button.lumi-filter span{transition:none}}
-.lumi-menu{z-index:9999;width:min(285px,90vw);max-height:min(65vh,var(--radix-popover-content-available-height));overflow:auto;padding:9px;background:linear-gradient(145deg,#2b2630,#15151b 65%);border:1px solid #837587;border-radius:8px;box-shadow:0 14px 34px #0009,inset 0 2px #ff99d5}
-.lumi-title,.lumi-menu>button{display:flex;gap:10px;align-items:center;padding:9px 11px}
-.lumi-title{justify-content:space-between;color:#ffc9e6;letter-spacing:1px;font-size:12px;border-bottom:1px solid #ffffff26;margin-bottom:5px}
-.lumi-menu>button{width:100%;border-radius:4px}
-.lumi-menu>button:hover{background:#ffffff12}
-.lumi-menu>button[aria-pressed=true]{color:#ffb5dc;background:#ff73b922;box-shadow:inset 3px 0 #ff87c5}
-.lumi-menu small{margin-left:auto;background:#0004;padding:2px 7px;border-radius:4px}
+.lumi-menu {
+  z-index: 9999;
+  width: min(285px,90vw);
+  max-height: min(65vh,var(--radix-popover-content-available-height));
+  overflow: auto;
+  padding: 8px;
+  background: rgba(9,5,10,.82);
+  -webkit-backdrop-filter: blur(13px) saturate(115%);
+  backdrop-filter: blur(13px) saturate(115%);
+  border: 1px solid hsl(var(--hot-pink) / .85);
+  border-radius: 13px;
+  box-shadow: 0 0 7px #ff37904d, 0 0 21px #ff349a69, 0 12px 28px #0008;
+}
+.lumi-menu>button {
+  display:flex;
+  gap:10px;
+  align-items:center;
+  padding:10px 11px;
+  width:100%;
+  border-radius:7px;
+  text-shadow:0 0 8px #ffffff42;
+}
+.lumi-menu>button:hover{background:#ffffff14}
+.lumi-menu>button[aria-pressed=true]{color:#ffbfdf;background:#ff359b29;box-shadow:inset 3px 0 hsl(var(--hot-pink))}
+.lumi-menu small{margin-left:auto;background:#0005;padding:2px 7px;border-radius:4px}
 .lumi-menu button:focus-visible,.lumi-filter:focus-visible{outline:2px solid #ffc1e4}
