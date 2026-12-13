@@ -1,6 +1,6 @@
 import { useState } from "react";
 import * as Popover from "@radix-ui/react-popover";
-import { Filter, Check, X, Star } from "lucide-react";
+import { Check, X, Star } from "lucide-react";
 import "./video-filter.css";
 
 type Video = { tags: string[]; popular: boolean; hidden?: boolean };
@@ -18,7 +18,7 @@ export function VideoFilter({ videos, value, change }: {
   const tags = [...new Set(selectVideos(videos, "todos").flatMap(v => v.tags))].sort();
   return <Popover.Root open={open} onOpenChange={setOpen}>
     <Popover.Trigger className="lumi-filter" aria-label={"Filtro de vídeos, categoria " + value}>
-      <Filter size={16} fill="currentColor" aria-hidden="true"/><span>Filtro</span>
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 4a1 1 0 0 1 1-1h18a1 1 0 0 1 .76 1.65L14 13.7v5.1a1 1 0 0 1-.55.9l-2 1A1 1 0 0 1 10 20v-6.3L2.24 4.65A1 1 0 0 1 2 4Z"/></svg><span>Filtro</span>
     </Popover.Trigger>
     <Popover.Portal>
       <Popover.Content align="end" sideOffset={9} collisionPadding={12} className="lumi-menu" aria-label="Categorias de vídeo">
