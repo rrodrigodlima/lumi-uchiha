@@ -8,11 +8,11 @@ button.lumi-filter {
   align-items: center;
   justify-content: center;
   height: 36px;
-  width: clamp(122px, 35vw, 148px);
+  width: 106px;
   padding: 0 9px 0 38px;
   border-radius: 11px;
   border: 1px solid #736574;
-  background: linear-gradient(#36323c,#24222b);
+  background: #29282e;
   box-shadow: inset 0 1px #ffffff15,0 3px 7px #05020855;
   cursor: pointer;
   vertical-align: middle;
@@ -26,15 +26,15 @@ button.lumi-filter::before {
   width: var(--tile);
   z-index: 1;
   border-radius: 8px;
-  background: linear-gradient(120deg,#ffd3ed,#ff8ac7 80%);
-  box-shadow: inset 0 1px #ffffff70,0 0 10px #fb65af33;
+  background: hsl(var(--hot-pink));
+  box-shadow: 0 0 9px hsl(var(--hot-pink) / .22);
   transition:width .5s cubic-bezier(.22,.74,.22,1);
 }
 button.lumi-filter svg {
   position:absolute;
   left: calc(3px + var(--tile) / 2);
   transform:translateX(-50%);
-  color:#31192a;
+  color:#fff;
   width:16px;height:16px;
   stroke-width:2.4;
   z-index:2;
@@ -48,7 +48,7 @@ button.lumi-filter svg {
 button.lumi-filter:active::before{width:calc(100% - 6px)}
 button.lumi-filter:active svg{left:50%}
 button.lumi-filter[data-state=open]{border-color:#ff9ad3;box-shadow:0 0 12px #ff72bb33}
-@media(max-width:400px){button.lumi-filter{width:119px;padding-right:6px}.lumi-filter span{font-size:11px}}
+@media(max-width:400px){button.lumi-filter{101px;padding-right:6px}.lumi-filter span{font-size:11px}}
 @media(prefers-reduced-motion:reduce){button.lumi-filter::before,button.lumi-filter svg,button.lumi-filter span{transition:none}}
 .lumi-menu{z-index:9999;width:min(285px,90vw);max-height:min(65vh,var(--radix-popover-content-available-height));overflow:auto;padding:9px;background:linear-gradient(145deg,#2b2630,#15151b 65%);border:1px solid #837587;border-radius:8px;box-shadow:0 14px 34px #0009,inset 0 2px #ff99d5}
 .lumi-title,.lumi-menu>button{display:flex;gap:10px;align-items:center;padding:9px 11px}
