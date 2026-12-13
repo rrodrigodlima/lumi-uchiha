@@ -1,3 +1,4 @@
+import { ClientGrid, PortfolioStats } from "@/components/PortfolioPanels";
 import { PixelPanel } from "@/components/PixelPanel";
 import { BadgesGrid } from "@/components/BadgesGrid";
 import { ProfileSong } from "@/components/ProfileSong";
@@ -346,6 +347,8 @@ const Index = () => {
             >
               <BadgesGrid />
             </PixelPanel>
+            <PixelPanel title="✦ clients"><ClientGrid /></PixelPanel>
+            <PixelPanel title="✦ stats"><PortfolioStats /></PixelPanel>
             {/* Profile song */}
             <PixelPanel
               title={<span>♪ Profile Song</span>}
