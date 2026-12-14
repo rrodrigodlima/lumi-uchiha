@@ -3,6 +3,7 @@ const catalog = JSON.parse(readFileSync(new URL("../src/data/catalogo.json", imp
 const ids = [...new Set([...catalog.videos,...catalog.shorts].filter(v=>!v.hidden).map(v=>v.id))];
 export default async function handler(req,res){
   if(req.method!=="GET")return res.status(405).end();
+  // Configure YOUTUBE_API_KEY in Vercel's server-side environment; redeploy after changes.
   const key=process.env.YOUTUBE_API_KEY;
   if(!key)return res.status(200).json({configured:false});
   let views=0, likes=0, counts=0, reactions=0;
