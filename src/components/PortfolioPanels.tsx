@@ -1,11 +1,12 @@
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+import type { PointerEvent as ReactPointerEvent } from "react";
 import clapper from "@/assets/badges/badge-14.png";
 import { VIDEO_DATA, SHORTS_DATA } from "@/data/videos";
 
 const clients = [
   {id:"paulo",name:"Paulo Vita Show",letters:"PV",tone:"#b83da3"},
   {id:"ibella",name:"IBella",letters:"IB",tone:"#da478e"},
-  {id:"keyd",name:"Vivo Keyd Stars",letters:"VK",tone:"#9552ed"},
+  {id:"keyd",name:"Vivo Keyd Stars",letters:"VK",tone:"#a86aff"},
   {id:"webedia",name:"Webedia",letters:"W",tone:"#008f9e"},
   {id:"unspeakable",name:"UnspeakablePlays",letters:"UP",tone:"#438634"},
   {id:"lima",name:"LimaMosca",letters:"LM",tone:"#d76220"},
@@ -13,12 +14,55 @@ const clients = [
   {id:"inco",name:"INCO25",letters:"IC",tone:"#008f9e"},
   {id:"chica",name:"Chica",letters:"CH",tone:"#4e64d5"},
   {id:"moveon",name:"Move On Marcas",letters:"MO",tone:"#d76220"},
-  {id:"ign",name:"IGN Brasil",letters:"IGN",tone:"#db496e"},
+  {id:"ign",name:"IGN Brasil",letters:"IGN",tone:"#ed2339"},
 ];
 type Client = typeof clients[number];
 
-function ClientSphere({client,avatar,duplicate}:{client:Client;avatar?:string;duplicate:boolean}) {
-  const {name,letters,tone}=client;
+// Sample the official profile image when its CDN permits canvas access.
+// Keep the channel theme as a safe fallback for unavailable or neutral images.
+function avatarTone(url:string):Promise<string|null> {
+  return new Promise(resolve=>{
+    const image=new Image();
+    const timer=window.setTimeout(()=>resolve(null),3500);
+    const finish=(tone:string|null)=>{window.clearTimeout(timer);resolve(tone)};
+    image.crossOrigin="anonymous";
+    image.onerror=()=>finish(null);
+    image.onload=()=>{
+      try{
+        const canvas=document.createElement("canvas");
+        canvas.width=canvas.height=32;
+        const ctx=canvas.getContext("2d",{willReadFrequently:true});
+        if(!ctx)return finish(null);
+        ctx.drawImage(image,0,0,32,32);
+        const data=ctx.getImageData(0,0,32,32).data;
+        const bins=Array.from({length:24},()=>({weight:0,r:0,g:0,b:0}));
+        for(let i=0;i<data.length;i+=4){
+          const x=(i/4)%32-15.5,y=Math.floor(i/128)-15.5;
+          if(x*x+y*y>225||data[i+3]<200)continue;
+          const r=data[i]/255,g=data[i+1]/255,b=data[i+2]/255;
+          const max=Math.max(r,g,b),min=Math.min(r,g,b),delta=max-min;
+          if(max<.25||delta<.15)continue;
+          const saturation=delta/max;
+          if(saturation<.28)continue;
+          const hue=((max===r?(g-b)/delta:max===g?2+(b-r)/delta:4+(r-g)/delta)*60+360)%360;
+          const bin=bins[Math.floor(hue/15)%24],weight=saturation*saturation*max;
+          bin.weight+=weight;bin.r+=r*weight;bin.g+=g*weight;bin.b+=b*weight;
+        }
+        const best=bins.reduce((a,b)=>b.weight>a.weight?b:a);
+        if(best.weight<8)return finish(null);
+        const rgb=[best.r,best.g,best.b].map(n=>n/best.weight);
+        const peak=Math.max(...rgb);
+        const scale=Math.max(1,.82/peak);
+        finish("#"+rgb.map(n=>Math.round(Math.min(1,n*scale)*255).toString(16).padStart(2,"0")).join(""));
+      }catch{finish(null)}
+    };
+    image.src=url;
+  });
+}
+
+function ClientSphere({client,avatar,duplicate,color}:{client:Client;avatar?:string;duplicate:boolean;color?:string}) {
+  const {name,letters}=client;
+  const tone=color||client.tone;
   const clipId=useId();
   const [failed,setFailed]=useState(false);
   const showPhoto=!!avatar&&!failed;
@@ -26,7 +70,7 @@ function ClientSphere({client,avatar,duplicate}:{client:Client;avatar?:string;du
     role={duplicate?undefined:"img"} tabIndex={duplicate?undefined:0}>
     <svg aria-hidden="true" viewBox="0 0 64 64"
       className="w-full transition-transform hover:scale-110"
-      style={{filter:"drop-shadow(0 0 5px #ff409666)"}}>
+      style={{filter:"drop-shadow(0 0 6px hsl(var(--hot-pink) / 0.75))"}}>
       <defs><clipPath id={clipId}><circle cx="32" cy="32" r="25"/></clipPath></defs>
       <circle cx="32" cy="32" r="29" fill="#130f1b" stroke={tone} strokeWidth="2"/>
       <circle cx="32" cy="32" r="25" fill={tone} fillOpacity=".32"/>
@@ -42,8 +86,97 @@ function ClientSphere({client,avatar,duplicate}:{client:Client;avatar?:string;du
   </div>;
 }
 
+function ClientRow({clients:row,avatars,colors,direction}:{clients:Client[];avatars:Record<string,string>;colors:Record<string,string>;direction:1|-1}) {
+  const viewport=useRef<HTMLDivElement>(null);
+  const track=useRef<HTMLDivElement>(null);
+  const group=useRef<HTMLDivElement>(null);
+  const position=useRef(0);
+  const width=useRef(0);
+  const hovered=useRef(false);
+  const keyboardFocus=useRef(false);
+  const drag=useRef<{id:number;x:number}|null>(null);
+  const [dragging,setDragging]=useState(false);
+  const paint=(delta=0)=>{
+    const span=width.current;
+    if(!span||!track.current)return;
+    position.current=((position.current+delta)%span+span)%span;
+    track.current.style.transform="translate3d("+(-position.current)+"px,0,0)";
+  };
+  useEffect(()=>{
+    const motion=window.matchMedia("(prefers-reduced-motion: reduce)");
+    const measure=()=>{
+      const previous=width.current;
+      width.current=group.current?.getBoundingClientRect().width||0;
+      if(previous&&width.current)position.current=position.current/previous*width.current;
+      paint();
+    };
+    measure();
+    const observer=new ResizeObserver(measure);
+    if(group.current)observer.observe(group.current);
+    let frame=0,last=0;
+    const step=(now:number)=>{
+      const elapsed=last?Math.min(now-last,50):0;
+      last=now;
+      if(!motion.matches&&!hovered.current&&!keyboardFocus.current&&!drag.current){
+        paint(direction*width.current*elapsed/(row.length*5000));
+      }
+      frame=requestAnimationFrame(step);
+    };
+    frame=requestAnimationFrame(step);
+    return ()=>{cancelAnimationFrame(frame);observer.disconnect()};
+  },[direction,row.length]);
+  const down=(event:ReactPointerEvent<HTMLDivElement>)=>{
+    if(!event.isPrimary||(event.pointerType==="mouse"&&event.button!==0))return;
+    drag.current={id:event.pointerId,x:event.clientX};
+    setDragging(true);
+    if(event.pointerType==="mouse")event.preventDefault();
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+  const move=(event:ReactPointerEvent<HTMLDivElement>)=>{
+    if(drag.current?.id!==event.pointerId)return;
+    const delta=event.clientX-drag.current.x;
+    drag.current.x=event.clientX;
+    paint(-delta);
+  };
+  const end=(event:ReactPointerEvent<HTMLDivElement>)=>{
+    if(drag.current?.id!==event.pointerId)return;
+    drag.current=null;
+    setDragging(false);
+    if(event.currentTarget.hasPointerCapture(event.pointerId))event.currentTarget.releasePointerCapture(event.pointerId);
+  };
+  return <div ref={viewport} className="lumi-client-row" data-dragging={dragging}
+    tabIndex={0} aria-label={direction===-1?"Clientes, linha superior. Use as setas para navegar.":"Clientes, linha inferior. Use as setas para navegar."}
+    onPointerEnter={event=>{if(event.pointerType==="mouse"||event.pointerType==="pen")hovered.current=true}}
+    onPointerLeave={()=>{hovered.current=false}}
+    onPointerDown={down} onPointerMove={move} onPointerUp={end} onPointerCancel={end} onLostPointerCapture={end}
+    onDragStart={event=>event.preventDefault()}
+    onFocus={event=>{
+      keyboardFocus.current=event.target.matches(":focus-visible");
+      if(keyboardFocus.current&&event.target!==event.currentTarget){
+        const outer=event.currentTarget.getBoundingClientRect(),inner=event.target.getBoundingClientRect();
+        if(inner.left<outer.left||inner.right>outer.right){
+          paint(inner.left-outer.left);
+          event.currentTarget.scrollLeft=0;
+        }
+      }
+    }}
+    onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget))keyboardFocus.current=false}}
+    onKeyDown={event=>{
+      if(event.key==="ArrowLeft"||event.key==="ArrowRight"){
+        event.preventDefault();
+        paint((event.key==="ArrowRight"?1:-1)*width.current/row.length);
+      }
+    }}>
+    <div ref={track} className="lumi-client-track">
+      {[0,1].map(copy=><div key={copy} ref={copy===0?group:undefined} className="lumi-client-group" aria-hidden={copy===1?true:undefined}>
+        {row.map(client=><ClientSphere key={client.id} client={client} avatar={avatars[client.id]} color={colors[client.id]} duplicate={copy===1}/>)}
+      </div>)}
+    </div>
+  </div>;
+}
 export function ClientGrid() {
   const [avatars,setAvatars]=useState<Record<string,string>>({});
+  const [colors,setColors]=useState<Record<string,string>>({});
   useEffect(()=>{
     const controller=new AbortController();
     fetch("/api/portfolio-clients",{signal:controller.signal})
@@ -52,29 +185,35 @@ export function ClientGrid() {
       .catch(()=>{});
     return ()=>controller.abort();
   },[]);
+  useEffect(()=>{
+    let active=true;
+    Promise.all(Object.entries(avatars).map(async ([id,url])=>[id,await avatarTone(url)] as const))
+      .then(entries=>{
+        if(!active)return;
+        const tones:Record<string,string>={};
+        for(const [id,tone] of entries)if(tone&&id!=="keyd"&&id!=="ign")tones[id]=tone;
+        setColors(tones);
+      });
+    return ()=>{active=false};
+  },[avatars]);
   return <div className="lumi-client-carousel" aria-label="Clientes">
     <style>{`
       .lumi-client-carousel{min-width:0;width:100%;container-type:inline-size;display:grid;gap:12px}
-      .lumi-client-row{min-width:0;overflow:hidden;padding:4px 0}
-      .lumi-client-track{display:flex;width:max-content;animation:lumi-clients-slide var(--lumi-duration) linear infinite}
-      .lumi-client-row:first-of-type .lumi-client-track{animation-direction:reverse}
+      .lumi-client-row{min-width:0;overflow:hidden;padding:6px 0;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+      .lumi-client-row[data-dragging=true]{cursor:grabbing}
+      .lumi-client-row:focus-visible{outline:1px solid hsl(var(--hot-pink) / .65);outline-offset:2px}
+      .lumi-client-track{display:flex;width:max-content;will-change:transform}
       .lumi-client-group{display:flex;flex:none;align-items:center;gap:12px;padding-right:12px}
-      .lumi-client-sphere{position:relative;flex:none;width:calc((100cqw - 36px)/4);min-width:40px;outline:none}
-      .lumi-client-sphere svg{display:block}
+      .lumi-client-sphere{position:relative;flex:none;width:calc((100cqw - 36px)/4);min-width:40px;outline:none;cursor:inherit}
+      .lumi-client-sphere svg{display:block;pointer-events:none}
       .lumi-client-tooltip{position:absolute;z-index:2;bottom:6%;left:0;right:0;padding:3px 2px;text-align:center;color:white;font:italic bold 10px/1.1 Georgia,serif;background:#130f1be8;border-radius:5px;opacity:0;pointer-events:none;overflow-wrap:anywhere}
-      .lumi-client-sphere:hover .lumi-client-tooltip,.lumi-client-sphere:focus-visible .lumi-client-tooltip,.lumi-client-sphere:focus .lumi-client-tooltip{opacity:1}
-      .lumi-client-row:hover .lumi-client-track,.lumi-client-row:focus-within .lumi-client-track{animation-play-state:paused}
-      @keyframes lumi-clients-slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-      @media(prefers-reduced-motion:reduce){.lumi-client-row{overflow-x:auto}.lumi-client-track{animation:none}.lumi-client-group[aria-hidden=true]{display:none}}
+      .lumi-client-sphere:hover .lumi-client-tooltip,.lumi-client-sphere:focus-visible .lumi-client-tooltip{opacity:1}
+      .lumi-client-row[data-dragging=true] .lumi-client-tooltip{opacity:0}
+      .lumi-client-row[data-dragging=true] .lumi-client-sphere svg{transform:none}
+      @media(prefers-reduced-motion:reduce){.lumi-client-sphere svg{transition:none}}
     `}</style>
-    {[clients.slice(0,6),clients.slice(6)].map((row,index)=>
-      <div key={index} className="lumi-client-row" style={{["--lumi-duration" as string]:row.length*5+"s"}}>
-        <div className="lumi-client-track" style={{animationDirection:index===0?"reverse":"normal"}}>
-          {[0,1].map(copy=><div key={copy} className="lumi-client-group" aria-hidden={copy===1?true:undefined}>
-            {row.map(client=><ClientSphere key={client.id} client={client} avatar={avatars[client.id]} duplicate={copy===1}/>)}
-          </div>)}
-        </div>
-      </div>)}
+    <ClientRow clients={clients.slice(0,6)} avatars={avatars} colors={colors} direction={-1}/>
+    <ClientRow clients={clients.slice(6)} avatars={avatars} colors={colors} direction={1}/>
   </div>;
 }
 const ids = (items: {id:string;hidden?:boolean}[]) => new Set(items.filter(v=>!v.hidden).map(v=>v.id));
