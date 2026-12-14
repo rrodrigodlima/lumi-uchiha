@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { Heart, Pause, Play, Repeat, Rewind, FastForward, SkipBack, Volume2, VolumeX } from "lucide-react";
-import albumCover from "@/assets/album-cover.png";
+const albumCover = "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0233c52ca8309741c6999ca742";
 
 const MUSIC_ID = "3vDetD8cW_o";
 type Player = {
