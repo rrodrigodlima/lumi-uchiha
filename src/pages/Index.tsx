@@ -2,7 +2,7 @@ import { ClientGrid, PortfolioStats } from "@/components/PortfolioPanels";
 import { PixelPanel } from "@/components/PixelPanel";
 import { BadgesGrid } from "@/components/BadgesGrid";
 import { ProfileSong } from "@/components/ProfileSong";
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from "framer-motion";
 import { TabbedPixelPanel } from "@/components/TabbedPixelPanel";
 import { VIDEO_DATA } from '@/data/videos'; // Ajuste o caminho conforme sua pasta
@@ -25,6 +25,19 @@ import showReel from "@/assets/video1.mp4";
 const Index = () => {
   const [category, setCategory] = useState("populares");
   const [selectedVideo, setSelectedVideo] = useState(null);
+  const [videoMetadata, setVideoMetadata] = useState<Record<string, {title:string;channel:string;tags:string[]}>>({});
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/portfolio-video-metadata", {signal:controller.signal})
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {if(data?.videos) setVideoMetadata(data.videos)})
+      .catch(() => {});
+    return () => controller.abort();
+  }, []);
+  const portfolioVideos = VIDEO_DATA.map(v => {
+    const details = videoMetadata[v.id];
+    return details ? {...v, ...details} : v;
+  });
 
   // Função para facilitar o fechamento
   const closeModal = () => setSelectedVideo(null);
@@ -404,11 +417,11 @@ const Index = () => {
 <PixelPanel
   title={<span>// Vídeos</span>}
   rightSlot={
-    <VideoFilter videos={VIDEO_DATA} value={category} change={setCategory} />
+    <VideoFilter videos={portfolioVideos} value={category} change={setCategory} />
   }
 >
   <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 p-1">
-    {selectVideos(VIDEO_DATA, category).map((v) => (
+    {selectVideos(portfolioVideos, category).map((v) => (
         <button
           key={v.id}
           onClick={() => setSelectedVideo(v.id)}
