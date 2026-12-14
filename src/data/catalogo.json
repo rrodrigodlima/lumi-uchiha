@@ -6,8 +6,8 @@
       "channel": "Vivo Keyd Stars",
       "hue": 320,
       "tags": [
-        "profissional",
-        "gameplay"
+        "e-sport",
+        "vlog"
       ],
       "popular": true
     },
@@ -17,8 +17,8 @@
       "channel": "Vivo Keyd Stars",
       "hue": 340,
       "tags": [
-        "profissional",
-        "gameplay"
+        "gameplay",
+        "league of legends"
       ],
       "popular": true
     },
@@ -28,7 +28,8 @@
       "channel": "KamiKat",
       "hue": 320,
       "tags": [
-        "profissional"
+        "gameplay",
+        "league of legends"
       ],
       "popular": true
     },
@@ -38,7 +39,8 @@
       "channel": "Engenharia Curiosa",
       "hue": 200,
       "tags": [
-        "tutorial"
+        "engenharia",
+        "documentário"
       ],
       "popular": true
     },
@@ -58,6 +60,7 @@
       "channel": "Lanzinho",
       "hue": 250,
       "tags": [
+        "vr",
         "gameplay"
       ],
       "popular": true
@@ -68,7 +71,8 @@
       "channel": "UnspeakablePlays",
       "hue": 20,
       "tags": [
-        "gameplay"
+        "gameplay",
+        "wobblylife"
       ],
       "popular": true
     },
@@ -78,7 +82,8 @@
       "channel": "Chica",
       "hue": 160,
       "tags": [
-        "gameplay"
+        "gameplay",
+        "fortnite"
       ],
       "popular": true
     },
@@ -100,7 +105,7 @@
       "hue": 160,
       "tags": [
         "roblox",
-        "vlog"
+        "gameplay"
       ],
       "popular": true
     },
@@ -163,7 +168,7 @@
       "channel": "Vivo Keyd Stars",
       "hue": 320,
       "tags": [
-        "esports",
+        "e-sport",
         "vlog"
       ],
       "popular": false
@@ -174,7 +179,7 @@
       "channel": "Vivo Keyd Stars",
       "hue": 320,
       "tags": [
-        "esports",
+        "e-sport",
         "vlog"
       ],
       "popular": false
@@ -185,7 +190,7 @@
       "channel": "Vivo Keyd Stars",
       "hue": 320,
       "tags": [
-        "esports",
+        "e-sport",
         "vlog"
       ],
       "popular": false
@@ -196,7 +201,7 @@
       "channel": "Vivo Keyd Stars",
       "hue": 320,
       "tags": [
-        "esports",
+        "e-sport",
         "vlog"
       ],
       "popular": false
@@ -207,8 +212,7 @@
       "channel": "Paulo Vita Show",
       "hue": 330,
       "tags": [
-        "reality",
-        "entretenimento"
+        "realityshow"
       ],
       "popular": false
     },
@@ -218,8 +222,7 @@
       "channel": "Paulo Vita Show",
       "hue": 330,
       "tags": [
-        "reality",
-        "entretenimento"
+        "realityshow"
       ],
       "popular": false
     },
@@ -229,8 +232,7 @@
       "channel": "Paulo Vita Show",
       "hue": 330,
       "tags": [
-        "reality",
-        "entretenimento"
+        "realityshow"
       ],
       "popular": false
     },
@@ -240,8 +242,8 @@
       "channel": "UnspeakablePlays",
       "hue": 20,
       "tags": [
-        "minecraft",
-        "gameplay"
+        "gameplay",
+        "minecraft"
       ],
       "popular": false
     },
