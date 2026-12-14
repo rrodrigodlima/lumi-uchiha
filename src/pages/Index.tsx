@@ -205,21 +205,6 @@ const Index = () => {
                   >
                     Digital Artist &<br></br>Motion Designer
                   </p>
-                  <p
-                    style={{
-                      textShadow: `
-                        0 0 5px #ffffff6c,
-                        0 0 12px #ffffff98
-                      `,
-                      // Ajuste de legibilidade para fontes pequenas e itálicas
-                      letterSpacing: '0.25em',
-                      fontSize: '12px',
-                      color: '#ffffff',
-                      filter: 'drop-shadow(0 0 1px rgba(255, 0, 110, 0.2))'
-                    }}
-                    className="digital-text text-xs text-white/50 italic mt-2">
-                    Previously at @ Keyd Stars
-                  </p>
                 </div>
 
                 {/* Redes Sociais - Estilo Circular */}
