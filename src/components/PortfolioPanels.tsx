@@ -1,7 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import type { PointerEvent as ReactPointerEvent } from "react";
 import clapper from "@/assets/badges/badge-14.png";
-import { VIDEO_DATA, SHORTS_DATA } from "@/data/videos";
 
 const clients = [
   {id:"paulo",name:"Paulo Vita Show",letters:"PV",tone:"#b83da3"},
@@ -198,14 +197,14 @@ export function ClientGrid() {
   },[avatars]);
   return <div className="lumi-client-carousel" aria-label="Clientes">
     <style>{`
-      .lumi-client-carousel{min-width:0;width:100%;container-type:inline-size;display:grid;gap:12px}
-      .lumi-client-row{min-width:0;overflow:hidden;padding:6px 0;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+      .lumi-client-carousel{min-width:0;width:100%;container-type:inline-size;display:grid;gap:4px}
+      .lumi-client-row{min-width:0;overflow:hidden;margin-inline:-8px;padding:12px 8px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%)}
       .lumi-client-row[data-dragging=true]{cursor:grabbing}
       .lumi-client-row:focus-visible{outline:1px solid hsl(var(--hot-pink) / .65);outline-offset:2px}
       .lumi-client-track{display:flex;width:max-content;will-change:transform}
       .lumi-client-group{display:flex;flex:none;align-items:center;gap:12px;padding-right:12px}
       .lumi-client-sphere{position:relative;flex:none;width:calc((100cqw - 36px)/4);min-width:40px;outline:none;cursor:inherit}
-      .lumi-client-sphere svg{display:block;pointer-events:none}
+      .lumi-client-sphere svg{display:block;overflow:visible;pointer-events:none}
       .lumi-client-tooltip{position:absolute;z-index:2;bottom:6%;left:0;right:0;padding:3px 2px;text-align:center;color:white;font:italic bold 10px/1.1 Georgia,serif;background:#130f1be8;border-radius:5px;opacity:0;pointer-events:none;overflow-wrap:anywhere}
       .lumi-client-sphere:hover .lumi-client-tooltip,.lumi-client-sphere:focus-visible .lumi-client-tooltip{opacity:1}
       .lumi-client-row[data-dragging=true] .lumi-client-tooltip{opacity:0}
@@ -216,7 +215,6 @@ export function ClientGrid() {
     <ClientRow clients={clients.slice(6)} avatars={avatars} colors={colors} direction={1}/>
   </div>;
 }
-const ids = (items: {id:string;hidden?:boolean}[]) => new Set(items.filter(v=>!v.hidden).map(v=>v.id));
 const compact = new Intl.NumberFormat("en-US",{notation:"compact",maximumFractionDigits:2});
 type Stats = {views:number;likes:number|null;partial:boolean};
 export function PortfolioStats(){
@@ -229,11 +227,11 @@ export function PortfolioStats(){
       .catch(()=>{});
     return ()=>controller.abort();
   },[]);
-  return <div className="flex items-center justify-center gap-4 py-1">
-    <img src={clapper} alt="" className="w-14 h-14 object-contain" style={{imageRendering:"pixelated",filter:"drop-shadow(0 0 6px #ff429777)"}}/>
-    <div className="font-serif italic font-bold text-white" style={{textShadow:"0 0 9px #ffffff66"}}>
-      <div className="text-base">{stats ? compact.format(stats.views)+" Views" : ids(VIDEO_DATA).size+" Vídeos"}</div>
-      <div className="text-sm text-pink-100">{stats ? stats.likes===null?"Likes indisponíveis":compact.format(stats.likes)+" Likes" : ids(SHORTS_DATA).size+" Shorts"}</div>
+  return <div className="flex items-center justify-center gap-5 sm:gap-6 px-2 py-3">
+    <img src={clapper} alt="" className="w-14 h-14 object-contain shrink-0" style={{imageRendering:"pixelated",filter:"drop-shadow(0 0 6px #ff429777)"}}/>
+    <div className="flex min-w-0 flex-col items-start gap-1.5 text-left font-serif italic font-bold text-white leading-tight" style={{textShadow:"0 0 9px #ffffff66"}}>
+      <div className="text-[20px] leading-tight whitespace-nowrap">{stats ? compact.format(stats.views)+" Views" : "— Views"}</div>
+      <div className="text-[14px] leading-tight text-pink-100">{stats?.likes!=null?compact.format(stats.likes)+" Likes": "— Likes"}</div>
       {stats?.partial && <small>Dados parciais</small>}
     </div>
   </div>
