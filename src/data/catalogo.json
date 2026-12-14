@@ -323,6 +323,42 @@
         "gameplay"
       ],
       "popular": false
+    },
+    {
+      "id": "0UKaCtwhpP8",
+      "title": "Vídeo do YouTube",
+      "channel": "YouTube",
+      "hue": 320,
+      "tags": [],
+      "popular": false,
+      "pendingMetadata": true
+    },
+    {
+      "id": "NfcOGlh-Ti8",
+      "title": "Vídeo do YouTube",
+      "channel": "YouTube",
+      "hue": 320,
+      "tags": [],
+      "popular": false,
+      "pendingMetadata": true
+    },
+    {
+      "id": "VOt_YYyXr9A",
+      "title": "Vídeo do YouTube",
+      "channel": "YouTube",
+      "hue": 320,
+      "tags": [],
+      "popular": false,
+      "pendingMetadata": true
+    },
+    {
+      "id": "Ygs9KYga5Qw",
+      "title": "Vídeo do YouTube",
+      "channel": "YouTube",
+      "hue": 320,
+      "tags": [],
+      "popular": false,
+      "pendingMetadata": true
     }
   ],
   "shorts": [
