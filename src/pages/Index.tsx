@@ -350,12 +350,7 @@ const Index = () => {
             <PixelPanel title="✦ clients"><ClientGrid /></PixelPanel>
             <PixelPanel title="✦ stats"><PortfolioStats /></PixelPanel>
             {/* Profile song */}
-            <PixelPanel
-              title={<span>♪ Profile Song</span>}
-              variant="pink"
-            >
-              <ProfileSong />
-            </PixelPanel>
+            <ProfileSong />
 
             {/* Visitors */}
             {/* <PixelPanel title="recent visitors">
