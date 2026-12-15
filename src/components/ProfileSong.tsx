@@ -125,7 +125,7 @@ export const ProfileSong = () => {
     `}</style>
     <div className="lumi-retro-display">
       <div className="lumi-retro-info">
-        <img className="lumi-retro-cover" src={albumCover} alt="Capa do álbum"/>
+        <img className="lumi-retro-cover" src={albumCover} alt="Album cover"/>
         <div className="min-w-0">
           <div className="lumi-retro-title" title="Gunslinger">Gunslinger</div>
           <div className="lumi-retro-artist">Avenged Sevenfold</div>
@@ -137,23 +137,23 @@ export const ProfileSong = () => {
       <div className="lumi-retro-progress">
         <input type="range" min="0" max={duration||1} step=".25" value={Math.min(elapsed,duration||1)}
           disabled={disabled||!duration} onChange={e=>seek(Number(e.target.value))} className="lumi-retro-range"
-          aria-label="Posição da música" style={{"--progress":(duration?Math.min(100,elapsed/duration*100):0)+"%"} as CSSProperties}/>
+          aria-label="Playback position" style={{"--progress":(duration?Math.min(100,elapsed/duration*100):0)+"%"} as CSSProperties}/>
         <div className="lumi-retro-times"><span>{clock(elapsed)}</span><span>{duration?clock(duration):"–:––"}</span></div>
       </div>
     </div>
     <div className="lumi-retro-controls">
       <span className="lumi-retro-grille" aria-hidden="true"/>
-      <button type="button" className="lumi-retro-btn" title="Repetir" aria-label="Repetir música" aria-pressed={repeat} onClick={toggleRepeat}><Repeat/></button>
-      <button type="button" className="lumi-retro-btn" disabled={disabled} title="Reiniciar" aria-label="Reiniciar música" onClick={()=>seek(0)}><SkipBack/></button>
-      <button type="button" className="lumi-retro-btn" disabled={disabled} title="Voltar 10 segundos" aria-label="Voltar 10 segundos" onClick={()=>jump(-10)}><Rewind/></button>
-      <button type="button" className="lumi-retro-btn main" disabled={disabled} title={playing?"Pausar":"Tocar"} aria-label={playing?"Pausar":"Tocar"} onClick={toggle}>{playing?<Pause/>:<Play/>}</button>
-      <button type="button" className="lumi-retro-btn" disabled={disabled} title="Avançar 10 segundos" aria-label="Avançar 10 segundos" onClick={()=>jump(10)}><FastForward/></button>
-      <button type="button" className="lumi-retro-btn" disabled={disabled} title={muted?"Ativar som":"Silenciar"} aria-label={muted?"Ativar som":"Silenciar"} aria-pressed={muted} onClick={toggleMute}>{muted?<VolumeX/>:<Volume2/>}</button>
-      <button type="button" className="lumi-retro-btn" title="Favoritar" aria-label="Favoritar música" aria-pressed={favorite} onClick={toggleFavorite}><Heart fill={favorite?"currentColor":"none"}/></button>
+      <button type="button" className="lumi-retro-btn" title="Repeat" aria-label="Repeat track" aria-pressed={repeat} onClick={toggleRepeat}><Repeat/></button>
+      <button type="button" className="lumi-retro-btn" disabled={disabled} title="Restart" aria-label="Restart track" onClick={()=>seek(0)}><SkipBack/></button>
+      <button type="button" className="lumi-retro-btn" disabled={disabled} title="Back 10 seconds" aria-label="Back 10 seconds" onClick={()=>jump(-10)}><Rewind/></button>
+      <button type="button" className="lumi-retro-btn main" disabled={disabled} title={playing?"Pause":"Play"} aria-label={playing?"Pause":"Play"} onClick={toggle}>{playing?<Pause/>:<Play/>}</button>
+      <button type="button" className="lumi-retro-btn" disabled={disabled} title="Forward 10 seconds" aria-label="Forward 10 seconds" onClick={()=>jump(10)}><FastForward/></button>
+      <button type="button" className="lumi-retro-btn" disabled={disabled} title={muted?"Unmute":"Mute"} aria-label={muted?"Unmute":"Mute"} aria-pressed={muted} onClick={toggleMute}>{muted?<VolumeX/>:<Volume2/>}</button>
+      <button type="button" className="lumi-retro-btn" title="Favorite" aria-label="Favorite track" aria-pressed={favorite} onClick={toggleFavorite}><Heart fill={favorite?"currentColor":"none"}/></button>
       <span className="lumi-retro-grille" aria-hidden="true"/>
     </div>
-    {!ready&&!error&&<p className="lumi-retro-status" role="status">Conectando ao YouTube…</p>}
-    {error&&<p className="lumi-retro-status" role="status">Música indisponível. <a href={"https://www.youtube.com/watch?v="+MUSIC_ID} target="_blank" rel="noreferrer" className="underline">Ouvir no YouTube</a></p>}
+    {!ready&&!error&&<p className="lumi-retro-status" role="status">Connecting to YouTube…</p>}
+    {error&&<p className="lumi-retro-status" role="status">Music unavailable. <a href={"https://www.youtube.com/watch?v="+MUSIC_ID} target="_blank" rel="noreferrer" className="underline">Listen on YouTube</a></p>}
     <div ref={host} className="hidden" aria-hidden="true"/>
   </div>;
 };
