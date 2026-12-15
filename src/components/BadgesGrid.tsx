@@ -41,7 +41,7 @@ export const BadgesGrid = () => {
     >
       <img
         src={b.src}
-        alt={b.id === 14 ? "Lábios" : `Badge ${b.id}`}
+        alt={b.id === 14 ? "Lips" : `Badge ${b.id}`}
         className="w-full h-full object-contain"
         style={{ imageRendering: "pixelated" }}
       />
