@@ -144,7 +144,7 @@ function ClientRow({clients:row,avatars,colors,direction}:{clients:Client[];avat
     if(event.currentTarget.hasPointerCapture(event.pointerId))event.currentTarget.releasePointerCapture(event.pointerId);
   };
   return <div ref={viewport} className="lumi-client-row" data-dragging={dragging}
-    tabIndex={0} aria-label={direction===-1?"Clientes, linha superior. Use as setas para navegar.":"Clientes, linha inferior. Use as setas para navegar."}
+    tabIndex={0} aria-label={direction===-1?"Clients, upper row. Use arrow keys to navigate.":"Clients, lower row. Use arrow keys to navigate."}
     onPointerEnter={event=>{if(event.pointerType==="mouse"||event.pointerType==="pen")hovered.current=true}}
     onPointerLeave={()=>{hovered.current=false}}
     onPointerDown={down} onPointerMove={move} onPointerUp={end} onPointerCancel={end} onLostPointerCapture={end}
@@ -195,7 +195,7 @@ export function ClientGrid() {
       });
     return ()=>{active=false};
   },[avatars]);
-  return <div className="lumi-client-carousel" aria-label="Clientes">
+  return <div className="lumi-client-carousel" aria-label="Clients">
     <style>{`
       .lumi-client-carousel{min-width:0;width:100%;container-type:inline-size;display:grid;gap:4px}
       .lumi-client-row{min-width:0;overflow:hidden;margin-inline:-8px;padding:12px 8px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%)}
@@ -232,7 +232,7 @@ export function PortfolioStats(){
     <div className="flex min-w-0 flex-col items-start gap-1.5 text-left font-serif italic font-bold text-white leading-tight" style={{textShadow:"0 0 9px #ffffff66"}}>
       <div className="text-[20px] leading-tight whitespace-nowrap">{stats ? compact.format(stats.views)+" Views" : "— Views"}</div>
       <div className="text-[14px] leading-tight text-pink-100">{stats?.likes!=null?compact.format(stats.likes)+" Likes": "— Likes"}</div>
-      {stats?.partial && <small>Dados parciais</small>}
+      {stats?.partial && <small>Partial data</small>}
     </div>
   </div>
 }
