@@ -55,7 +55,7 @@ export function RetroVideoPlayer({ id, title, channel, onClose }: { id: string; 
     let disposed = false, instance: Player | null = null;
     const win = window as PlayerWindow;
     const iframe = document.createElement("iframe");
-    iframe.src = "https://www.youtube.com/embed/" + id + "?autoplay=1&rel=0&enablejsapi=1&playsinline=1&origin=" + encodeURIComponent(window.location.origin);
+    iframe.src = "https://www.youtube.com/embed/" + id + "?autoplay=1&controls=0&rel=0&enablejsapi=1&playsinline=1&origin=" + encodeURIComponent(window.location.origin);
     iframe.title = "YouTube video player";
     iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen";
     iframe.allowFullscreen = true;
@@ -70,7 +70,7 @@ export function RetroVideoPlayer({ id, title, channel, onClose }: { id: string; 
         const v = p.getVolume(); if (Number.isFinite(v)) setVolume(v);
         setMuted(p.isMuted()); setPlaying(state === 1);
         setStatus(state === 1 ? "Playing" : state === 2 ? "Paused" : state === 3 ? "Buffering…" : state === 0 ? "Finished" : "Ready");
-      } catch { /* Native YouTube controls remain available. */ }
+      } catch { /* The next sync will retry; YouTube's own playback surface remains accessible. */ }
     };
     const init = () => {
       if (disposed || instance || !win.YT?.Player) return;
@@ -80,7 +80,7 @@ export function RetroVideoPlayer({ id, title, channel, onClose }: { id: string; 
           onStateChange: ({ target }) => sync(target),
           onError: () => { if (!disposed) { setFailed(true); setStatus("Video unavailable — open on YouTube"); } }
         } });
-      } catch { if (!disposed) setStatus("Use the video controls"); }
+      } catch { if (!disposed) setStatus("Playback controls unavailable — open on YouTube"); }
     };
     if (!win.YT?.Player && !document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) {
       const script = document.createElement("script"); script.src = "https://www.youtube.com/iframe_api"; script.async = true; document.head.appendChild(script);
@@ -88,7 +88,7 @@ export function RetroVideoPlayer({ id, title, channel, onClose }: { id: string; 
     init();
     const loading = window.setInterval(init, 200);
     const timer = window.setInterval(() => { if (player.current) sync(player.current); }, 300);
-    const timeout = window.setTimeout(() => { window.clearInterval(loading); if (!player.current && !disposed) setStatus("Use the video controls"); }, 12000);
+    const timeout = window.setTimeout(() => { window.clearInterval(loading); if (!player.current && !disposed) setStatus("Playback controls unavailable — open on YouTube"); }, 12000);
     return () => { disposed = true; window.clearInterval(loading); window.clearInterval(timer); window.clearTimeout(timeout); player.current = null; try { instance?.destroy(); } catch {} mount.replaceChildren(); };
   }, [id]);
 
