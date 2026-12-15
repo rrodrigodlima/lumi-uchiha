@@ -2,7 +2,8 @@ import { ClientGrid, PortfolioStats } from "@/components/PortfolioPanels";
 import { PixelPanel } from "@/components/PixelPanel";
 import { BadgesGrid } from "@/components/BadgesGrid";
 import { ProfileSong } from "@/components/ProfileSong";
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import { RetroVideoPlayer } from "@/components/RetroVideoPlayer";
 import { motion } from "framer-motion";
 import { TabbedPixelPanel } from "@/components/TabbedPixelPanel";
 import { VIDEO_DATA } from '@/data/videos'; // Ajuste o caminho conforme sua pasta
@@ -12,8 +13,8 @@ import { VideoFilter, selectVideos } from "@/components/VideoFilter";
 
 
 
-// Original animated background preserved in assets/word-sky-pattern.gif.
-import neonBackground from "@/assets/neon-checkerboard.svg";
+import spaceBg from "@/assets/word-sky-pattern.gif";
+// Alternate neon checkerboard background preserved in assets/neon-checkerboard.svg.
 import cindAvatar from "@/assets/cind-avatar.png";
 import cindPortrait from "@/assets/cind-portrait.png";
 import cindMascot from "@/assets/cind-mascot.png";
@@ -25,7 +26,8 @@ import showReel from "@/assets/video1.mp4";
 
 const Index = () => {
   const [category, setCategory] = useState("populares");
-  const [selectedVideo, setSelectedVideo] = useState(null);
+  const [selectedVideo, setSelectedVideo] = useState<string | null>(null);
+  const [selectedFormat, setSelectedFormat] = useState<"horizontal" | "short">("horizontal");
   const [videoMetadata, setVideoMetadata] = useState<Record<string, {title:string;channel:string;tags:string[]}>>({});
   useEffect(() => {
     const controller = new AbortController();
@@ -41,17 +43,17 @@ const Index = () => {
   });
 
   // Função para facilitar o fechamento
-  const closeModal = () => setSelectedVideo(null);
+  const closeModal = useCallback(() => setSelectedVideo(null), []);
+  const activeHorizontalVideo = selectedFormat === "horizontal" ? portfolioVideos.find(v => v.id === selectedVideo) : undefined;
   return (
     <main className="relative min-h-screen w-full overflow-hidden starfield">
-      {/* Neon checkerboard wallpaper; original GIF retained in the repository. */}
+      {/* Original animated background */}
       <div
-        className="fixed inset-0 pointer-events-none"
+        className="absolute inset-0 opacity-70"
         style={{
-          backgroundImage: `linear-gradient(rgba(0,0,0,.26),rgba(0,0,0,.26)), url(${neonBackground})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center center",
-          backgroundRepeat: "no-repeat",
+          backgroundImage: `url(${spaceBg})`,
+          backgroundSize: "1920px 1080px",
+          mixBlendMode: "screen",
         }}
         aria-hidden
       />
@@ -410,7 +412,7 @@ const Index = () => {
     {selectVideos(portfolioVideos, category).map((v) => (
         <button
           key={v.id}
-          onClick={() => setSelectedVideo(v.id)}
+          onClick={() => { setSelectedFormat("horizontal"); setSelectedVideo(v.id); }}
           className="group relative text-left border-2 border-panel-edge/40 bg-black overflow-hidden hover:border-hot-pink transition-all active:scale-[0.98] focus:outline-none shadow-xl"
         >
           <div className="relative aspect-video overflow-hidden flex items-center justify-center bg-black">
@@ -474,7 +476,10 @@ const Index = () => {
 </PixelPanel>
 
               {/* --- MODAL DO PLAYER --- */}
-              {selectedVideo && (
+              {selectedVideo && selectedFormat === "horizontal" && (
+                <RetroVideoPlayer key={selectedVideo} id={selectedVideo} title={activeHorizontalVideo?.title || "YouTube video"} channel={activeHorizontalVideo?.channel || "YouTube"} onClose={closeModal} />
+              )}
+              {selectedVideo && selectedFormat === "short" && (
                 <div
                   className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/90 backdrop-blur-md"
                   onClick={closeModal}
@@ -515,7 +520,7 @@ const Index = () => {
                 {SHORTS_DATA.filter(s => !s.hidden).map((s) => (
                   <button
                     key={s.id}
-                    onClick={() => setSelectedVideo(s.id)}
+                    onClick={() => { setSelectedFormat("short"); setSelectedVideo(s.id); }}
                     className="group relative text-left border-2 border-panel-edge/40 bg-black overflow-hidden hover:border-hot-pink transition-all active:scale-[0.98] focus:outline-none shadow-xl"
                   >
                     <div
