@@ -12,7 +12,8 @@ import { VideoFilter, selectVideos } from "@/components/VideoFilter";
 
 
 
-import spaceBg from "@/assets/word-sky-pattern.gif";
+// Original animated background preserved in assets/word-sky-pattern.gif.
+import neonBackground from "@/assets/neon-checkerboard.svg";
 import cindAvatar from "@/assets/cind-avatar.png";
 import cindPortrait from "@/assets/cind-portrait.png";
 import cindMascot from "@/assets/cind-mascot.png";
@@ -43,14 +44,14 @@ const Index = () => {
   const closeModal = () => setSelectedVideo(null);
   return (
     <main className="relative min-h-screen w-full overflow-hidden starfield">
-      {/* Pastel pink dithered sky background */}
-
+      {/* Neon checkerboard wallpaper; original GIF retained in the repository. */}
       <div
-        className="absolute inset-0 opacity-70"
+        className="fixed inset-0 pointer-events-none"
         style={{
-          backgroundImage: `url(${spaceBg})`,
-          backgroundSize: "1920px 1080px",
-          mixBlendMode: "screen",
+          backgroundImage: `linear-gradient(rgba(0,0,0,.26),rgba(0,0,0,.26)), url(${neonBackground})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center center",
+          backgroundRepeat: "no-repeat",
         }}
         aria-hidden
       />
