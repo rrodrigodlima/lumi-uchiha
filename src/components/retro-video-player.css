@@ -1,0 +1,45 @@
+.lumi-wmp-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;background:#050208d9;backdrop-filter:blur(6px)}
+.lumi-wmp{box-sizing:border-box;width:min(860px,100%);width:min(860px,100%,calc((100dvh - 158px)*1.7778));max-height:calc(100dvh - 28px);border:2px solid #ef69b3;border-radius:13px;overflow:hidden;background:#170b15;box-shadow:inset 0 0 0 1px #ffc5e5,0 0 0 1px #6f214e,0 0 24px #ff00886b,0 16px 60px #000b;font:13px/1.25 Tahoma,Verdana,Arial,sans-serif;color:#fff}
+.lumi-wmp[data-maximized=true]{width:min(1200px,100%,calc((100dvh - 158px)*1.7778))}
+.lumi-wmp[data-minimized=true]{width:min(380px,100%);align-self:flex-end;margin-bottom:12px}
+.lumi-wmp[data-minimized=true] .lumi-wmp-body{visibility:hidden;height:0;overflow:hidden}
+.lumi-wmp-titlebar{display:flex;align-items:center;gap:7px;min-height:32px;padding:4px 5px 4px 9px;background:linear-gradient(180deg,#ffc0e4 0%,#ff6ebd 10%,#ef0090 44%,#a8005f 91%,#720340 100%);box-shadow:inset 0 1px #fff7;border-bottom:1px solid #680136}
+.lumi-wmp-app-icon{display:grid;place-items:center;width:20px;height:20px;flex:none;border:1px solid #ffdaed;border-radius:50%;color:#72114f;background:linear-gradient(135deg,#fff,#b8a1b1 60%,#f4cbe2);box-shadow:0 1px 2px #69043e}
+.lumi-wmp-app-icon svg{margin-left:1px}
+.lumi-wmp-window-title{font-size:13px;font-weight:700;letter-spacing:.15px;flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-shadow:1px 1px #790046}
+.lumi-wmp-window-buttons{display:flex;gap:3px;flex:none}
+.lumi-wmp-window-buttons button{width:27px;height:23px;display:grid;place-items:center;border:1px solid #ffe0f0a8;border-radius:4px;background:linear-gradient(#ffb9df,#d62b8d 47%,#ae0966 51%,#ed6ab0);box-shadow:inset 0 0 0 1px #f794c787,0 1px 2px #690137;color:#fff}
+.lumi-wmp-window-buttons button svg{width:13px;height:13px;stroke-width:2.8}
+.lumi-wmp-window-buttons button.lumi-wmp-close{background:linear-gradient(#ffb7b0,#d54b74 45%,#a3214c 51%,#d45976)}
+.lumi-wmp-menu{display:flex;gap:0;align-items:center;padding:1px 5px;background:linear-gradient(#fff7fa,#ebdbe6);color:#301629;border-bottom:1px solid #9d6c89}
+.lumi-wmp-menu button,.lumi-wmp-menu a{display:block;padding:4px 9px;line-height:1.2;font:12px Tahoma,Verdana,Arial,sans-serif;color:inherit;text-decoration:none;border-radius:2px}
+.lumi-wmp-menu button:hover:not(:disabled),.lumi-wmp-menu a:hover{background:#df3993;color:white}
+.lumi-wmp-menu button:disabled{opacity:.55}
+.lumi-wmp-metal{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 10px;background:linear-gradient(180deg,#fff3fa,#a791a0 46%,#dca3c4 52%,#a54a82);color:#40102e;font-size:10px;font-weight:bold;text-shadow:0 1px #ffffff4a}
+.lumi-wmp-metal span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lumi-wmp-screen{background:#000;width:100%;aspect-ratio:16/9;position:relative}
+.lumi-wmp-screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.lumi-wmp-status{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:22px;padding:3px 9px;background:#180f17;border-top:1px solid #b06091;color:#d7aec6;font:11px Tahoma,Verdana,Arial,sans-serif}
+.lumi-wmp-status span:first-child{flex-shrink:0}
+.lumi-wmp-status span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lumi-wmp-deck{padding:5px 10px 9px;background:linear-gradient(180deg,#d39bbd 0%,#ad638e 16%,#783e65 46%,#462438 80%,#281421 100%);border-top:1px solid #efb2d7;box-shadow:inset 0 1px 0 #fff4}
+.lumi-wmp-timeline{display:flex;align-items:center;gap:8px;color:#fff1f8;font-size:10px;font-variant-numeric:tabular-nums;text-shadow:0 1px 2px #421029}
+.lumi-wmp input[type=range]{appearance:none;-webkit-appearance:none;height:14px;background:transparent;cursor:pointer;min-width:0}
+.lumi-wmp-timeline input{flex:1;width:100%}
+.lumi-wmp input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:2px;background:linear-gradient(#382034,#9e6a93);border:1px solid #63334e;box-shadow:0 1px #e9a9ce66}
+.lumi-wmp input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:#5b2f4d;border:1px solid #9f668a}
+.lumi-wmp input[type=range]::-moz-range-progress{background:#ff7ac4;height:4px}
+.lumi-wmp input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:12px;height:13px;margin-top:-5px;border:1px solid #f5d2e8;border-radius:3px;background:linear-gradient(#fff4fa,#c0a1b5 55%,#e78fc2);box-shadow:0 1px 3px #3a112c}
+.lumi-wmp input[type=range]::-moz-range-thumb{width:10px;height:12px;border:1px solid #f5d2e8;border-radius:3px;background:linear-gradient(#fff4fa,#c0a1b5 55%,#e78fc2)}
+.lumi-wmp-transport{display:flex;align-items:center;gap:6px;margin-top:3px}
+.lumi-wmp-transport button,.lumi-wmp-external{display:grid;place-items:center;flex:none;width:30px;height:25px;border-radius:50%;border:1px solid #e9b8d5;background:linear-gradient(160deg,#fff4fa 0%,#dfb7d1 27%,#a16e93 51%,#653b57 54%,#bc85a8);color:#3f1733;box-shadow:inset 0 1px #fff9,0 1px 3px #2e1027}
+.lumi-wmp-transport button svg{width:13px;height:13px}
+.lumi-wmp-transport button.lumi-wmp-play{width:46px;height:35px;background:linear-gradient(155deg,#fff5fc,#f7b7da 35%,#d46eaa 52%,#9c4778 55%,#de91be)}
+.lumi-wmp-transport button.lumi-wmp-play svg{width:17px;height:17px}
+.lumi-wmp button:not(:disabled):hover,.lumi-wmp-external:hover{filter:brightness(1.17)}
+.lumi-wmp button:active:not(:disabled){transform:translateY(1px)}
+.lumi-wmp button:disabled,.lumi-wmp input:disabled{opacity:.5;cursor:default}
+.lumi-wmp button:focus-visible,.lumi-wmp a:focus-visible,.lumi-wmp input:focus-visible{outline:2px solid #ffb9df;outline-offset:2px}
+.lumi-wmp-volume{width:72px;max-width:18%;flex:0 1 72px}
+.lumi-wmp-external{margin-left:auto;width:28px;height:25px}
+@media(max-width:480px){.lumi-wmp-overlay{padding:8px}.lumi-wmp-titlebar{gap:4px}.lumi-wmp-window-title{font-size:12px}.lumi-wmp-window-buttons button{width:24px}.lumi-wmp-menu button,.lumi-wmp-menu a{padding:4px 7px}.lumi-wmp-deck{padding:5px 7px 7px}.lumi-wmp-transport{gap:4px}.lumi-wmp-transport button{width:25px;height:23px}.lumi-wmp-transport button.lumi-wmp-play{width:36px;height:30px}.lumi-wmp-external{width:25px}.lumi-wmp-status{font-size:10px}}
