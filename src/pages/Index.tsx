@@ -249,7 +249,7 @@ const Index = () => {
                 {/* Status Chips */}
                 {/* <div className="w-full grid grid-cols-2 gap-2">
                   <div className="bg-black/40 border border-panel-edge/40 px-3 py-2 flex flex-col">
-                    <span className="digital-text text-[7px] text-white/40 uppercase">MEI</span>
+                    <span className="digital-text text-[7px] text-white/40 uppercase">Business</span>
                     <span className="digital-text text-[9px] text-white truncate">Wirluro Studio</span>
                   </div>
                   <div className="bg-black/40 border border-panel-edge/40 px-3 py-2 flex flex-col">
@@ -382,7 +382,7 @@ const Index = () => {
                     height: "100%",
                   }}
                   src="https://www.youtube.com/embed/nTZsMQ8MzwM?autoplay=1&mute=1&loop=1&playlist=nTZsMQ8MzwM&controls=0&modestbranding=1&playsinline=1&rel=0&showinfo=0&iv_load_policy=3&disablekb=1&fs=0"
-                  title="novo video"
+                  title="Showreel"
                   allow="autoplay; encrypted-media; picture-in-picture"
                   frameBorder={0}
                 />
@@ -400,7 +400,7 @@ const Index = () => {
             {/* Videos (horizontal) */}
             <div className="relative">
 <PixelPanel
-  title={<span>// Vídeos</span>}
+  title={<span>// Videos</span>}
   rightSlot={
     <VideoFilter videos={portfolioVideos} value={category} change={setCategory} />
   }
