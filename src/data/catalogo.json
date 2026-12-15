@@ -39,8 +39,8 @@
       "channel": "Engenharia Curiosa",
       "hue": 200,
       "tags": [
-        "engenharia",
-        "documentário"
+        "engineering",
+        "documentary"
       ],
       "popular": true
     },
@@ -50,7 +50,7 @@
       "channel": "Move On Marcas",
       "hue": 280,
       "tags": [
-        "profissional"
+        "professional"
       ],
       "popular": true
     },
@@ -264,8 +264,8 @@
       "channel": "Engenharia Curiosa",
       "hue": 200,
       "tags": [
-        "engenharia",
-        "documentário"
+        "engineering",
+        "documentary"
       ],
       "popular": false
     },
@@ -275,8 +275,8 @@
       "channel": "Engenharia Curiosa",
       "hue": 200,
       "tags": [
-        "engenharia",
-        "documentário"
+        "engineering",
+        "documentary"
       ],
       "popular": false
     },
@@ -286,8 +286,8 @@
       "channel": "Engenharia Curiosa",
       "hue": 200,
       "tags": [
-        "engenharia",
-        "documentário"
+        "engineering",
+        "documentary"
       ],
       "popular": false
     },
@@ -326,7 +326,7 @@
     },
     {
       "id": "0UKaCtwhpP8",
-      "title": "Vídeo do YouTube",
+      "title": "YouTube video",
       "channel": "YouTube",
       "hue": 320,
       "tags": [],
@@ -335,7 +335,7 @@
     },
     {
       "id": "NfcOGlh-Ti8",
-      "title": "Vídeo do YouTube",
+      "title": "YouTube video",
       "channel": "YouTube",
       "hue": 320,
       "tags": [],
@@ -344,7 +344,7 @@
     },
     {
       "id": "VOt_YYyXr9A",
-      "title": "Vídeo do YouTube",
+      "title": "YouTube video",
       "channel": "YouTube",
       "hue": 320,
       "tags": [],
@@ -353,7 +353,7 @@
     },
     {
       "id": "Ygs9KYga5Qw",
-      "title": "Vídeo do YouTube",
+      "title": "YouTube video",
       "channel": "YouTube",
       "hue": 320,
       "tags": [],
@@ -362,7 +362,7 @@
     },
     {
       "id": "Elc2GIKdbS0",
-      "title": "Vídeo do YouTube",
+      "title": "YouTube video",
       "channel": "YouTube",
       "hue": 320,
       "tags": [],
@@ -371,7 +371,7 @@
     },
     {
       "id": "nZ3unMXZzqo",
-      "title": "Vídeo do YouTube",
+      "title": "YouTube video",
       "channel": "YouTube",
       "hue": 320,
       "tags": [],
@@ -380,7 +380,7 @@
     },
     {
       "id": "eJ7rT0JSpuY",
-      "title": "Vídeo do YouTube",
+      "title": "YouTube video",
       "channel": "YouTube",
       "hue": 320,
       "tags": [],
@@ -389,7 +389,7 @@
     },
     {
       "id": "ugPzTgovseQ",
-      "title": "Vídeo do YouTube",
+      "title": "YouTube video",
       "channel": "YouTube",
       "hue": 320,
       "tags": [],
@@ -398,7 +398,7 @@
     },
     {
       "id": "ZFCVScs1EbM",
-      "title": "Vídeo do YouTube",
+      "title": "YouTube video",
       "channel": "YouTube",
       "hue": 320,
       "tags": [],
@@ -407,7 +407,7 @@
     },
     {
       "id": "PKvDXGVwCVE",
-      "title": "Vídeo do YouTube",
+      "title": "YouTube video",
       "channel": "YouTube",
       "hue": 320,
       "tags": [],
@@ -416,7 +416,7 @@
     },
     {
       "id": "Fo8bLCH8iYo",
-      "title": "Vídeo do YouTube",
+      "title": "YouTube video",
       "channel": "YouTube",
       "hue": 320,
       "tags": [],
@@ -425,7 +425,7 @@
     },
     {
       "id": "TJmbR5IbSAc",
-      "title": "Vídeo do YouTube",
+      "title": "YouTube video",
       "channel": "YouTube",
       "hue": 320,
       "tags": [],
@@ -434,7 +434,7 @@
     },
     {
       "id": "6wDbiQsDqG4",
-      "title": "Vídeo do YouTube",
+      "title": "YouTube video",
       "channel": "YouTube",
       "hue": 320,
       "tags": [],
@@ -443,7 +443,7 @@
     },
     {
       "id": "16KDMfdxAZo",
-      "title": "Vídeo do YouTube",
+      "title": "YouTube video",
       "channel": "YouTube",
       "hue": 320,
       "tags": [],
@@ -452,7 +452,7 @@
     },
     {
       "id": "kRPqxYorVdA",
-      "title": "Vídeo do YouTube",
+      "title": "YouTube video",
       "channel": "YouTube",
       "hue": 320,
       "tags": [],
@@ -461,7 +461,7 @@
     },
     {
       "id": "3eSjzrVtQGw",
-      "title": "Vídeo do YouTube",
+      "title": "YouTube video",
       "channel": "YouTube",
       "hue": 320,
       "tags": [],
@@ -470,7 +470,7 @@
     },
     {
       "id": "KGVvwYhJ-Is",
-      "title": "Vídeo do YouTube",
+      "title": "YouTube video",
       "channel": "YouTube",
       "hue": 320,
       "tags": [],
@@ -479,7 +479,7 @@
     },
     {
       "id": "8xB5UFyHOTo",
-      "title": "Vídeo do YouTube",
+      "title": "YouTube video",
       "channel": "YouTube",
       "hue": 320,
       "tags": [],
@@ -488,7 +488,7 @@
     },
     {
       "id": "nDZrCw28PlI",
-      "title": "Vídeo do YouTube",
+      "title": "YouTube video",
       "channel": "YouTube",
       "hue": 320,
       "tags": [],
@@ -497,7 +497,7 @@
     },
     {
       "id": "INX_sYAx9r0",
-      "title": "Vídeo do YouTube",
+      "title": "YouTube video",
       "channel": "YouTube",
       "hue": 320,
       "tags": [],
@@ -506,7 +506,7 @@
     },
     {
       "id": "34NkT5E6yOg",
-      "title": "Vídeo do YouTube",
+      "title": "YouTube video",
       "channel": "YouTube",
       "hue": 320,
       "tags": [],
@@ -515,7 +515,7 @@
     },
     {
       "id": "Po_DlbHO8qg",
-      "title": "Vídeo do YouTube",
+      "title": "YouTube video",
       "channel": "YouTube",
       "hue": 320,
       "tags": [],
@@ -524,7 +524,7 @@
     },
     {
       "id": "aWSYT1-aMCQ",
-      "title": "Vídeo do YouTube",
+      "title": "YouTube video",
       "channel": "YouTube",
       "hue": 320,
       "tags": [],
@@ -533,7 +533,7 @@
     },
     {
       "id": "yyxIxzwvsKI",
-      "title": "Vídeo do YouTube",
+      "title": "YouTube video",
       "channel": "YouTube",
       "hue": 320,
       "tags": [],
@@ -542,7 +542,7 @@
     },
     {
       "id": "cSukl-VZRsM",
-      "title": "Vídeo do YouTube",
+      "title": "YouTube video",
       "channel": "YouTube",
       "hue": 320,
       "tags": [],
@@ -551,7 +551,7 @@
     },
     {
       "id": "vjRWUWo3uBo",
-      "title": "Vídeo do YouTube",
+      "title": "YouTube video",
       "channel": "YouTube",
       "hue": 320,
       "tags": [],
@@ -560,7 +560,7 @@
     },
     {
       "id": "Rs8pOHTnukU",
-      "title": "Vídeo do YouTube",
+      "title": "YouTube video",
       "channel": "YouTube",
       "hue": 320,
       "tags": [],
@@ -569,7 +569,7 @@
     },
     {
       "id": "kdB8TB1vhLg",
-      "title": "Vídeo do YouTube",
+      "title": "YouTube video",
       "channel": "YouTube",
       "hue": 320,
       "tags": [],
@@ -578,7 +578,7 @@
     },
     {
       "id": "hFTAGvfKpTM",
-      "title": "Vídeo do YouTube",
+      "title": "YouTube video",
       "channel": "YouTube",
       "hue": 320,
       "tags": [],
