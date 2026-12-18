@@ -588,10 +588,18 @@
   ],
   "shorts": [
     {
+      "id": "8m-76nL15aE",
+      "title": "IGN Brasil",
+      "channel": "IGN Brasil",
+      "hue": 0
+    },
+    {
       "id": "tny8tTJ1Ph0",
       "title": "Farm de Doces - 99 Noites na Floresta!!",
       "channel": "LimaMosca",
-      "hue": 220
+      "hue": 220,
+      "hidden": true,
+      "includeInStats": true
     },
     {
       "id": "649_k0Jrx6Q",
