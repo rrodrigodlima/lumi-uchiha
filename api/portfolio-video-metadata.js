@@ -4,6 +4,7 @@ const pending=[...new Set(catalog.videos.filter(v=>v.pendingMetadata&&!v.hidden)
 const normalize=value=>String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 function tagsFor(title,channel){
   const t=normalize(title),c=normalize(channel).replace(/[^a-z0-9]/g,"");
+  if(c.includes("saninplay"))return ["gaming","gta6"];
   if(c.includes("engenhariacuriosa"))return ["engineering","documentary"];
   if(c.includes("paulovitashow"))return ["realityshow"];
   if(c.includes("keydstars")&&t.includes("behind the stars"))return ["e-sport","vlog"];
@@ -31,7 +32,7 @@ export default async function handler(req,res){
       if(!response.ok)throw Error("YouTube unavailable");
       for(const item of (await response.json()).items||[]){
         const title=item.snippet?.title,channel=item.snippet?.channelTitle;
-        if(pending.includes(item.id)&&typeof title==="string"&&typeof channel==="string")videos[item.id]={title,channel,tags:tagsFor(title,channel)};
+        if(pending.includes(item.id)&&typeof title==="string"&&typeof channel==="string")videos[item.id]={title,channel:normalize(channel).replace(/[^a-z0-9]/g,"").includes("saninplay")?"SanInPlay / IGN Brasil":channel,tags:tagsFor(title,channel)};
       }
     }
     res.setHeader("Cache-Control","public, max-age=60, s-maxage=3600, stale-while-revalidate=600");
