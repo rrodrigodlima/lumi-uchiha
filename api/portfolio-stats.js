@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 const catalog = JSON.parse(readFileSync(new URL("../src/data/catalogo.json", import.meta.url),"utf8"));
-const ids = [...new Set([...catalog.videos,...catalog.shorts].filter(v=>!v.hidden).map(v=>v.id))];
+const ids = [...new Set([...catalog.videos,...catalog.shorts].filter(v=>!v.hidden || v.includeInStats === true).map(v=>v.id))];
 export default async function handler(req,res){
   if(req.method!=="GET")return res.status(405).end();
   // Configure YOUTUBE_API_KEY in Vercel's server-side environment; redeploy after changes.
