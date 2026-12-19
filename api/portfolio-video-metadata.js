@@ -4,7 +4,7 @@ const pending=[...new Set(catalog.videos.filter(v=>v.pendingMetadata&&!v.hidden)
 const normalize=value=>String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 function tagsFor(title,channel){
   const t=normalize(title),c=normalize(channel).replace(/[^a-z0-9]/g,"");
-  if(c.includes("saninplay"))return ["gaming","gta6"];
+  if(c.includes("saninplay"))return ["gaming"];
   if(c.includes("engenhariacuriosa"))return ["engineering","documentary"];
   if(c.includes("paulovitashow"))return ["realityshow"];
   if(c.includes("keydstars")&&t.includes("behind the stars"))return ["e-sport","vlog"];
