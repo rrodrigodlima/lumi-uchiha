@@ -6,8 +6,9 @@
       "channel": "Vivo Keyd Stars",
       "hue": 320,
       "tags": [
-        "e-sport",
-        "vlog"
+        "e-sports",
+        "documentary",
+        "league of legends"
       ],
       "popular": true
     },
@@ -168,8 +169,9 @@
       "channel": "Vivo Keyd Stars",
       "hue": 320,
       "tags": [
-        "e-sport",
-        "vlog"
+        "e-sports",
+        "documentary",
+        "league of legends"
       ],
       "popular": false
     },
@@ -179,8 +181,9 @@
       "channel": "Vivo Keyd Stars",
       "hue": 320,
       "tags": [
-        "e-sport",
-        "vlog"
+        "e-sports",
+        "documentary",
+        "league of legends"
       ],
       "popular": false
     },
@@ -190,8 +193,9 @@
       "channel": "Vivo Keyd Stars",
       "hue": 320,
       "tags": [
-        "e-sport",
-        "vlog"
+        "e-sports",
+        "documentary",
+        "league of legends"
       ],
       "popular": false
     },
@@ -201,8 +205,9 @@
       "channel": "Vivo Keyd Stars",
       "hue": 320,
       "tags": [
-        "e-sport",
-        "vlog"
+        "e-sports",
+        "documentary",
+        "league of legends"
       ],
       "popular": false
     },
@@ -586,6 +591,27 @@
       "tags": [],
       "popular": false,
       "pendingMetadata": true
+    },
+    {
+      "id": "UvFHjlzpJbY",
+      "title": "Keyd Stars — Official Trailer",
+      "channel": "Vivo Keyd Stars",
+      "hue": 320,
+      "tags": [
+        "documentary"
+      ],
+      "popular": false
+    },
+    {
+      "id": "bQeAa3r3b3U",
+      "title": "Vivo Keyd Stars — League of Legends",
+      "channel": "Vivo Keyd Stars",
+      "hue": 320,
+      "tags": [
+        "gaming",
+        "league of legends"
+      ],
+      "popular": false
     }
   ],
   "shorts": [
