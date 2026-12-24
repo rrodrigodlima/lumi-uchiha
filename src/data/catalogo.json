@@ -40,7 +40,7 @@
       "channel": "Engenharia Curiosa",
       "hue": 200,
       "tags": [
-        "engineering",
+        "professional",
         "documentary"
       ],
       "popular": true
@@ -61,7 +61,6 @@
       "channel": "Lanzinho",
       "hue": 250,
       "tags": [
-        "vr",
         "gameplay"
       ],
       "popular": true
@@ -72,8 +71,7 @@
       "channel": "UnspeakablePlays",
       "hue": 20,
       "tags": [
-        "gameplay",
-        "wobblylife"
+        "gameplay"
       ],
       "popular": true
     },
@@ -83,8 +81,7 @@
       "channel": "Chica",
       "hue": 160,
       "tags": [
-        "gameplay",
-        "fortnite"
+        "gameplay"
       ],
       "popular": true
     },
@@ -105,7 +102,7 @@
       "channel": "SanInPlay / IGN Brasil",
       "hue": 320,
       "tags": [
-        "gaming"
+        "gameplay"
       ],
       "popular": true,
       "pendingMetadata": true
@@ -269,7 +266,7 @@
       "channel": "Engenharia Curiosa",
       "hue": 200,
       "tags": [
-        "engineering",
+        "professional",
         "documentary"
       ],
       "popular": false
@@ -280,7 +277,7 @@
       "channel": "Engenharia Curiosa",
       "hue": 200,
       "tags": [
-        "engineering",
+        "professional",
         "documentary"
       ],
       "popular": false
@@ -291,7 +288,7 @@
       "channel": "Engenharia Curiosa",
       "hue": 200,
       "tags": [
-        "engineering",
+        "professional",
         "documentary"
       ],
       "popular": false
@@ -608,10 +605,19 @@
       "channel": "Vivo Keyd Stars",
       "hue": 320,
       "tags": [
-        "gaming",
+        "gameplay",
         "league of legends"
       ],
       "popular": false
+    },
+    {
+      "id": "3lquDj5HPPU",
+      "title": "YouTube video",
+      "channel": "YouTube",
+      "hue": 320,
+      "tags": [],
+      "popular": false,
+      "pendingMetadata": true
     }
   ],
   "shorts": [
