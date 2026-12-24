@@ -4,18 +4,18 @@ const pending=[...new Set(catalog.videos.filter(v=>v.pendingMetadata&&!v.hidden)
 const normalize=value=>String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 function tagsFor(title,channel){
   const t=normalize(title),c=normalize(channel).replace(/[^a-z0-9]/g,"");
-  if(c.includes("saninplay"))return ["gaming"];
-  if(c.includes("engenhariacuriosa"))return ["engineering","documentary"];
+  if(c.includes("saninplay"))return ["gameplay"];
+  if(c.includes("engenhariacuriosa"))return ["professional","documentary"];
   if(c.includes("paulovitashow"))return ["realityshow"];
-  if(c.includes("keydstars")&&t.includes("behind the stars"))return ["e-sport","vlog"];
+  if(c.includes("keydstars")&&t.includes("behind the stars"))return ["e-sports"];
   if(c.includes("keydstars")&&/\b(teemo|league of legends|lol|wizer)\b/.test(t))return ["gameplay","league of legends"];
   if(c.includes("kamikat"))return ["gameplay","league of legends"];
   if(/\b(vlog|brasil game show|bgs)\b/.test(t)&&c.includes("limamosca"))return ["vlog"];
-  if(/\b(wobbly life|wobblylife)\b/.test(t))return ["gameplay","wobblylife"];
+  if(/\b(wobbly life|wobblylife)\b/.test(t))return ["gameplay"];
   if(/\bminecraft\b/.test(t))return ["gameplay","minecraft"];
-  if(/\bfortnite\b/.test(t))return ["gameplay","fortnite"];
+  if(/\bfortnite\b/.test(t))return ["gameplay"];
   if(/\b(roblox|brookhaven|99 noites na floresta|dandy's world|flee the facility)\b/.test(t)||c==="ibella"||c==="soyibella"||c==="spinnyblox")return ["roblox","gameplay"];
-  if(/\bvr\b/.test(t)&&c.includes("lanzinho"))return ["vr","gameplay"];
+  if(/\bvr\b/.test(t)&&c.includes("lanzinho"))return ["gameplay"];
   if(/\bleague of legends\b/.test(t))return ["gameplay","league of legends"];
   if(/\bclash royale\b/.test(t))return ["gameplay","clash royale"];
   return [];
