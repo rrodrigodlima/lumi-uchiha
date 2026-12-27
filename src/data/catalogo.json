@@ -618,6 +618,17 @@
       "tags": [],
       "popular": false,
       "pendingMetadata": true
+    },
+    {
+      "id": "YLKIeS7BSQo",
+      "title": "YouTube video",
+      "channel": "YouTube",
+      "hue": 200,
+      "tags": [
+        "professional"
+      ],
+      "popular": false,
+      "pendingMetadata": true
     }
   ],
   "shorts": [
