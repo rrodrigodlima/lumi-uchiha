@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import type { PointerEvent as ReactPointerEvent } from "react";
 import clapper from "@/assets/badges/badge-14.png";
+import catalog from "@/data/catalogo.json";
 
 const clients = [
   {id:"paulo",name:"Paulo Vita Show",letters:"PV",tone:"#b83da3"},
@@ -219,6 +220,12 @@ export function ClientGrid() {
 }
 const compact = new Intl.NumberFormat("en-US",{notation:"compact",maximumFractionDigits:2});
 type Stats = {views:number;likes:number|null;partial:boolean};
+function portfolioCatalogVersion(){
+  const ids=[...new Set([...catalog.videos,...catalog.shorts].filter(v=>!v.hidden || v.includeInStats===true).map(v=>v.id))];
+  let hash=2166136261;
+  for(const char of ids.join("|")){hash^=char.charCodeAt(0);hash=Math.imul(hash,16777619)}
+  return (hash>>>0).toString(16);
+}
 export function PortfolioStats(){
   const [stats,setStats]=useState<Stats|null>(null);
   useEffect(()=>{
@@ -226,7 +233,8 @@ export function PortfolioStats(){
     let active=true;
     const refresh=async()=>{
       try{
-        const response=await fetch("/api/portfolio-stats",{signal:controller.signal,cache:"no-store"});
+        const version=portfolioCatalogVersion();
+        const response=await fetch("/api/portfolio-stats?v="+version,{signal:controller.signal});
         if(!response.ok)return;
         const data=await response.json();
         if(active&&Number.isFinite(data?.views))setStats(data);
