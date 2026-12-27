@@ -5,11 +5,13 @@ import clapper from "@/assets/badges/badge-14.png";
 const clients = [
   {id:"paulo",name:"Paulo Vita Show",letters:"PV",tone:"#b83da3"},
   {id:"ibella",name:"IBella",letters:"IB",tone:"#da478e"},
+  {id:"soybella",name:"SoyBella",letters:"SB",tone:"#d95d9b"},
   {id:"keyd",name:"Vivo Keyd Stars",letters:"VK",tone:"#a86aff"},
   {id:"webedia",name:"Webedia",letters:"W",tone:"#008f9e"},
   {id:"unspeakable",name:"UnspeakablePlays",letters:"UP",tone:"#438634"},
   {id:"lima",name:"LimaMosca",letters:"LM",tone:"#d76220"},
   {id:"cadres",name:"Cadres Blox",letters:"CB",tone:"#9552ed"},
+  {id:"cadresMinecraft",name:"Cadres Minecraft",letters:"CM",tone:"#55a85b"},
   {id:"inco",name:"INCO25",letters:"IC",tone:"#008f9e"},
   {id:"chica",name:"Chica",letters:"CH",tone:"#4e64d5"},
   {id:"moveon",name:"Move On Marcas",letters:"MO",tone:"#d76220"},
