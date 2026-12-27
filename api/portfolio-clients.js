@@ -1,8 +1,8 @@
 // Resolve the official channel profile images, not video thumbnails.
 const clients = {
-  paulo:"PauloVitaShow", ibella:"ibella", keyd:"keydesports",
+  paulo:"PauloVitaShow", ibella:"ibella", soybella:"soybella", keyd:"keydesports",
   webedia:"Webedia_Brasil", unspeakable:"UnspeakablePlays", lima:"LimaMosca",
-  cadres:"cadresblox77", inco:"inco2537", chica:"chicalive",
+  cadres:"cadresblox77", cadresMinecraft:"CadresPlayer", inco:"inco2537", chica:"chicalive",
   moveon:"moveonmarcas", ign:"ignbrasil"
 };
 function safeAvatar(value) {
