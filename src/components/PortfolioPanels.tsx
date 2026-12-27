@@ -218,23 +218,34 @@ export function ClientGrid() {
   </div>;
 }
 const compact = new Intl.NumberFormat("en-US",{notation:"compact",maximumFractionDigits:2});
-type Stats = {views:number;likes:number|null;partial:boolean};
+type Stats = {views:number;likes:number|null;partial:boolean;updatedAt?:string};
 export function PortfolioStats(){
   const [stats,setStats]=useState<Stats|null>(null);
   useEffect(()=>{
     const controller=new AbortController();
-    fetch("/api/portfolio-stats",{signal:controller.signal})
-      .then(r=>r.ok?r.json():null)
-      .then(s=>{if(Number.isFinite(s?.views))setStats(s)})
-      .catch(()=>{});
-    return ()=>controller.abort();
+    let active=true;
+    const refresh=async()=>{
+      try{
+        const response=await fetch("/api/portfolio-stats",{signal:controller.signal,cache:"no-store"});
+        if(!response.ok)return;
+        const data=await response.json();
+        if(active&&Number.isFinite(data?.views))setStats(data);
+      }catch(error){
+        if((error as Error)?.name!=="AbortError")console.warn("Portfolio stats refresh failed",error);
+      }
+    };
+    void refresh();
+    const interval=window.setInterval(refresh,15*60*1000);
+    return ()=>{active=false;controller.abort();window.clearInterval(interval)};
   },[]);
+  const updatedLabel=stats?.updatedAt ? "Updated "+new Intl.DateTimeFormat("en-US",{hour:"2-digit",minute:"2-digit"}).format(new Date(stats.updatedAt)) : null;
   return <div className="flex items-center justify-center gap-5 sm:gap-6 px-2 py-3">
     <img src={clapper} alt="" className="w-14 h-14 object-contain shrink-0" style={{imageRendering:"pixelated",filter:"drop-shadow(0 0 6px #ff429777)"}}/>
     <div className="flex min-w-0 flex-col items-start gap-1.5 text-left font-serif italic font-bold text-white leading-tight" style={{textShadow:"0 0 9px #ffffff66"}}>
       <div className="text-[20px] leading-tight whitespace-nowrap">{stats ? compact.format(stats.views)+" Views" : "— Views"}</div>
       <div className="text-[14px] leading-tight text-pink-100">{stats?.likes!=null?compact.format(stats.likes)+" Likes": "— Likes"}</div>
       {stats?.partial && <small>Partial data</small>}
+      {updatedLabel && <small className="text-[10px] not-italic font-normal text-pink-100/70">{updatedLabel}</small>}
     </div>
   </div>
 }
