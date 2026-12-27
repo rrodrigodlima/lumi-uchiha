@@ -419,9 +419,12 @@
     {
       "id": "Fo8bLCH8iYo",
       "title": "YouTube video",
-      "channel": "YouTube",
+      "channel": "Engenharia Curiosa",
       "hue": 320,
-      "tags": [],
+      "tags": [
+        "professional",
+        "documentary"
+      ],
       "popular": false,
       "pendingMetadata": true
     },
@@ -581,9 +584,12 @@
     {
       "id": "hFTAGvfKpTM",
       "title": "YouTube video",
-      "channel": "YouTube",
+      "channel": "Engenharia Curiosa",
       "hue": 320,
-      "tags": [],
+      "tags": [
+        "professional",
+        "documentary"
+      ],
       "popular": false,
       "pendingMetadata": true
     },
